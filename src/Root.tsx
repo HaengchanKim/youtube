@@ -1,4 +1,5 @@
 import { Composition, Folder } from "remotion";
+import { Ep01, EP01_DURATION } from "./ep01/Ep01";
 import { HelloWorld } from "./HelloWorld";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
@@ -8,6 +9,15 @@ import { Title } from "./HelloWorld/Title";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* EP01. 노후 대비 전략 4가지 (음성: Vrew, 자막 타이밍: public/ep01/narration.srt) */}
+      <Composition
+        id="EP01-Retirement"
+        component={Ep01}
+        durationInFrames={EP01_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
       <Folder name="Elements">
         <Composition
           id="Logo"
