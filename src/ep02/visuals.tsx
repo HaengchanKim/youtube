@@ -30,7 +30,7 @@ const Hi: React.FC<{ color?: string; children: React.ReactNode }> = ({
   children,
 }) => <span style={{ color }}>{children}</span>;
 
-const MUTED = "#9AA1AB";
+export const MUTED = "#9AA1AB";
 
 export const SECTIONS = [
   { n: 1, title: "무엇이 바뀌나", sub: "같은 금액에서 세 구간으로", short: "바뀌는 점" },
@@ -56,7 +56,7 @@ const XMark: React.FC<{ size?: number; color?: string }> = ({ size = 72, color =
   </svg>
 );
 
-const Arrow: React.FC<{ width?: number; color?: string }> = ({ width = 90, color = COLORS.gray }) => (
+export const Arrow: React.FC<{ width?: number; color?: string }> = ({ width = 90, color = COLORS.gray }) => (
   <svg width={width} height={50} viewBox="0 0 90 50" style={{ flexShrink: 0 }}>
     <path d="M4 25h70" stroke={color} strokeWidth="8" strokeLinecap="round" />
     <path d="M58 8l22 17-22 17" stroke={color} strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" />

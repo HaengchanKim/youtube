@@ -4,6 +4,7 @@ import { Ep02, EP02_DURATION } from "./ep02/Ep02";
 import { Ep02Thumbnail } from "./ep02/Thumbnail";
 import { HelloWorld } from "./HelloWorld";
 import { Shorts01, SHORTS01_DURATION } from "./shorts01/Shorts01";
+import { Shorts02, SHORTS02_DURATION } from "./shorts02/Shorts02";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -38,6 +39,15 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      {/* EP02 쇼츠: 본편 내레이션 중 '세 구간 개편' 부분 (세로 9:16) */}
+      <Composition
+        id="EP02-Shorts"
+        component={Shorts02}
+        durationInFrames={SHORTS02_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       {/* EP02 썸네일 후보 3개 (1280×720): npx remotion still EP02-Thumb-A out/ep02-thumb-A.png */}
       <Folder name="EP02-Thumbnails">

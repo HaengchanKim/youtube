@@ -2,41 +2,9 @@ import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
 import { COLORS } from "../ep01/theme";
 import { Appear, Card, CheckIcon, Chip, Heading, PeopleIcon, PhoneIcon, useAppear } from "../ep01/ui";
+import { type Beats, clamp, Col, formatNumber, Hi, Small } from "../shorts/kit";
 
-// 쇼츠 가운데 크림색 카드 안에 들어가는 장면들.
-// b(beats): 장면이 시작한 뒤 몇 프레임째에 요소를 띄울지.
-
-type Beats = { b: number[] };
-
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-
-const formatNumber = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-
-const Hi: React.FC<{ color?: string; children: React.ReactNode }> = ({
-  color = COLORS.orange,
-  children,
-}) => <span style={{ color }}>{children}</span>;
-
-const Col: React.FC<{ gap?: number; children: React.ReactNode }> = ({ gap = 30, children }) => (
-  <div
-    style={{
-      position: "absolute",
-      inset: 0,
-      padding: 44,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      gap,
-    }}
-  >
-    {children}
-  </div>
-);
-
-const Small: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ fontSize: 28, color: COLORS.gray, opacity: 0.85 }}>{children}</div>
-);
+// EP01 쇼츠 가운데 크림색 카드 안에 들어가는 장면들.
 
 /** 오른쪽으로 자라나는 화살표 */
 const GrowArrow: React.FC<{ at: number; width: number; color: string; flip?: boolean }> = ({

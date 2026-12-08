@@ -14,6 +14,8 @@ export const splitText = (text: string, maxChars = MAX_CHARS): string[] => {
   let bestScore = Infinity;
   for (let i = 1; i < text.length - 1; i++) {
     if (text[i] !== " ") continue;
+    // "34만 9,700원", "519만 원"처럼 금액 안의 띄어쓰기에서는 나누지 않음
+    if (/[\d만억천]/.test(text[i - 1]) && /^[\d원]/.test(text.slice(i + 1))) continue;
     const afterPunct = /[,.?!]/.test(text[i - 1]);
     const score = Math.abs(i - mid) - (afterPunct ? 8 : 0);
     if (score < bestScore) {
