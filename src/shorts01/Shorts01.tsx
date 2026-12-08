@@ -34,7 +34,9 @@ const SCENES: ShortsScene[] = [
   { at: sc(59), beats: [sw(59, "조회")], render: (b) => <S9Tonight b={b} /> },
 ];
 
-export const Shorts01: React.FC = () => (
+export type ShortsProps = { subtitles: boolean };
+
+export const Shorts01: React.FC<ShortsProps> = ({ subtitles }) => (
   <ShortsLayout
     title={
       <>
@@ -47,6 +49,7 @@ export const Shorts01: React.FC = () => (
     scenes={SCENES}
     timing={timing}
     audioFile="ep01/narration.mp3"
+    subtitles={subtitles}
     ctaTitle="노후 대비 전략 4가지"
   />
 );

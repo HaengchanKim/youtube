@@ -38,7 +38,9 @@ const SCENES: ShortsScene[] = [
   { at: sc(53), beats: [sw(53, "확인")], render: (b) => <S7Tonight b={b} /> },
 ];
 
-export const Shorts02: React.FC = () => (
+export type ShortsProps = { subtitles: boolean };
+
+export const Shorts02: React.FC<ShortsProps> = ({ subtitles }) => (
   <ShortsLayout
     title={
       <>
@@ -51,6 +53,7 @@ export const Shorts02: React.FC = () => (
     scenes={SCENES}
     timing={timing}
     audioFile="ep02/narration.mp3"
+    subtitles={subtitles}
     ctaTitle="2027 기초연금 총정리"
   />
 );

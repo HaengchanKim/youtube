@@ -251,14 +251,16 @@ export const ShortsLayout: React.FC<{
   audioFile: string;
   /** 끝 안내에 보여 줄 본편 이름 */
   ctaTitle: string;
-}> = ({ title, scenes, timing, audioFile, ctaTitle }) => {
+  /** false면 자막을 숨김 (쇼츠 썸네일을 영상 장면에서 뽑을 때) */
+  subtitles?: boolean;
+}> = ({ title, scenes, timing, audioFile, ctaTitle, subtitles = true }) => {
   const hasAudio = getStaticFiles().some((f) => f.name === audioFile);
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY }}>
       <Background />
       <TitleBand>{title}</TitleBand>
       <ContentCard scenes={scenes} total={timing.SHORTS_TOTAL} />
-      <ShortsSubtitles captions={timing.SHORTS_CAPTIONS} />
+      {subtitles ? <ShortsSubtitles captions={timing.SHORTS_CAPTIONS} /> : null}
       <Sequence from={timing.AUDIO_END} durationInFrames={timing.TAIL} layout="none">
         <EndCta title={ctaTitle} />
       </Sequence>

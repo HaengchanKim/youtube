@@ -30,6 +30,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={{ subtitles: true }}
       />
       {/* EP02. 2027년 달라지는 기초연금 (음성: Vrew, 자막 타이밍: public/ep02/narration.srt) */}
       <Composition
@@ -48,6 +49,7 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+        defaultProps={{ subtitles: true }}
       />
       {/* EP02 썸네일 후보 3개 (1280×720): npx remotion still EP02-Thumb-A out/ep02-thumb-A.png */}
       <Folder name="EP02-Thumbnails">
