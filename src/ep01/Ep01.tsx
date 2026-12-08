@@ -132,7 +132,7 @@ const HEADER_SECTIONS: HeaderSection[] = [
   { n: 4, from: c(42), to: c(53) },
 ];
 
-const Background: React.FC = () => (
+export const Background: React.FC = () => (
   <AbsoluteFill style={{ background: COLORS.bg }}>
     <div
       style={{

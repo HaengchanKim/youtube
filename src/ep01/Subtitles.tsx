@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import { COLORS } from "./theme";
-import { CAPTIONS, msToFrame } from "./timing";
+import { Caption, CAPTIONS, msToFrame } from "./timing";
 
 // 한 번에 보여 줄 최대 글자 수. 이보다 긴 자막은 쉼표나 띄어쓰기에서 나눠
 // 읽는 속도(글자 수 비율)에 맞춰 차례로 보여 줍니다.
@@ -30,9 +30,9 @@ export const splitText = (text: string, maxChars = MAX_CHARS): string[] => {
 
 type Piece = { from: number; to: number; text: string };
 
-const buildPieces = (): Piece[] => {
+const buildPieces = (captions: Caption[]): Piece[] => {
   const pieces: Piece[] = [];
-  for (const c of CAPTIONS) {
+  for (const c of captions) {
     const parts = splitText(c.text);
     const weights = parts.map((p) => p.replace(/\s/g, "").length);
     const total = weights.reduce((a, b) => a + b, 0);
@@ -46,8 +46,8 @@ const buildPieces = (): Piece[] => {
   return pieces;
 };
 
-// 숫자와 단위(30%, 519만 원, 1355번 …)를 노란색으로 강조
-const NUMBER_RE = /(\d[\d,.~]*\s?(?:%|만\s?원|만\s?명|억\s?원|세|번)?)/g;
+// 숫자와 단위(30%, 519만 원, 34만 9,700원, 1억 3,500만 원, 1355번 …)를 노란색으로 강조
+const NUMBER_RE = /(\d[\d,.~-]*(?:억\s?\d[\d,]*)?(?:만(?:\s?\d[\d,]*천?)?)?\s?(?:%|원|명|세|번|개월|월|년)?)/g;
 
 export const Highlighted: React.FC<{ text: string; color?: string }> = ({
   text,
@@ -66,9 +66,10 @@ export const Highlighted: React.FC<{ text: string; color?: string }> = ({
   </>
 );
 
-export const Subtitles: React.FC = () => {
+/** captions를 주지 않으면 EP01 자막을 씁니다. */
+export const Subtitles: React.FC<{ captions?: Caption[] }> = ({ captions = CAPTIONS }) => {
   const frame = useCurrentFrame();
-  const pieces = useMemo(buildPieces, []);
+  const pieces = useMemo(() => buildPieces(captions), [captions]);
   const piece = pieces.find((p) => frame >= p.from && frame < p.to);
   if (!piece) return null;
 

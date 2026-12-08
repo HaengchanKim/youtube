@@ -1,5 +1,7 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
 import { Ep01, EP01_DURATION } from "./ep01/Ep01";
+import { Ep02, EP02_DURATION } from "./ep02/Ep02";
+import { Ep02Thumbnail } from "./ep02/Thumbnail";
 import { HelloWorld } from "./HelloWorld";
 import { Shorts01, SHORTS01_DURATION } from "./shorts01/Shorts01";
 import { Logo } from "./HelloWorld/Logo";
@@ -28,6 +30,21 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {/* EP02. 2027년 달라지는 기초연금 (음성: Vrew, 자막 타이밍: public/ep02/narration.srt) */}
+      <Composition
+        id="EP02-BasicPension"
+        component={Ep02}
+        durationInFrames={EP02_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      {/* EP02 썸네일 후보 3개 (1280×720): npx remotion still EP02-Thumb-A out/ep02-thumb-A.png */}
+      <Folder name="EP02-Thumbnails">
+        <Still id="EP02-Thumb-A" component={Ep02Thumbnail} width={1280} height={720} defaultProps={{ variant: "A" as const }} />
+        <Still id="EP02-Thumb-B" component={Ep02Thumbnail} width={1280} height={720} defaultProps={{ variant: "B" as const }} />
+        <Still id="EP02-Thumb-C" component={Ep02Thumbnail} width={1280} height={720} defaultProps={{ variant: "C" as const }} />
+      </Folder>
       <Folder name="Elements">
         <Composition
           id="Logo"

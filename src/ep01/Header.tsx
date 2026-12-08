@@ -4,9 +4,13 @@ import { COLORS, STRATEGIES } from "./theme";
 import { NumberCircle } from "./ui";
 
 export type HeaderSection = { n: number; from: number; to: number };
+export type HeaderItem = { n: number; title: string };
 
-/** 전략 설명 중에 맨 위에 "지금 몇 번째 전략인지"를 보여 줍니다. */
-export const Header: React.FC<{ sections: HeaderSection[] }> = ({ sections }) => {
+/** 전략 설명 중에 맨 위에 "지금 몇 번째 전략인지"를 보여 줍니다. items를 주지 않으면 EP01 전략 목록을 씁니다. */
+export const Header: React.FC<{ sections: HeaderSection[]; items?: HeaderItem[] }> = ({
+  sections,
+  items = STRATEGIES,
+}) => {
   const frame = useCurrentFrame();
   const current = sections.find((s) => frame >= s.from && frame < s.to);
   if (!current) return null;
@@ -15,7 +19,7 @@ export const Header: React.FC<{ sections: HeaderSection[] }> = ({ sections }) =>
     interpolate(frame, [current.from, current.from + 12], [0, 1], { extrapolateRight: "clamp" }),
     interpolate(frame, [current.to - 10, current.to], [1, 0], { extrapolateLeft: "clamp" }),
   );
-  const s = STRATEGIES[current.n - 1];
+  const s = items[current.n - 1];
 
   return (
     <div
@@ -45,7 +49,7 @@ export const Header: React.FC<{ sections: HeaderSection[] }> = ({ sections }) =>
         <span style={{ fontSize: 40, fontWeight: 800, color: "white" }}>{s.title}</span>
       </div>
       <div style={{ display: "flex", gap: 14 }}>
-        {STRATEGIES.map((x) => {
+        {items.map((x) => {
           const done = x.n < current.n;
           const active = x.n === current.n;
           return (
