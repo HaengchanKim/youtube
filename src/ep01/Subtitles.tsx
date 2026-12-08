@@ -7,8 +7,8 @@ import { CAPTIONS, msToFrame } from "./timing";
 // 읽는 속도(글자 수 비율)에 맞춰 차례로 보여 줍니다.
 const MAX_CHARS = 32;
 
-const splitText = (text: string): string[] => {
-  if (text.length <= MAX_CHARS) return [text];
+export const splitText = (text: string, maxChars = MAX_CHARS): string[] => {
+  if (text.length <= maxChars) return [text];
   const mid = text.length / 2;
   let best = -1;
   let bestScore = Infinity;
@@ -22,7 +22,10 @@ const splitText = (text: string): string[] => {
     }
   }
   if (best < 0) return [text];
-  return [...splitText(text.slice(0, best).trim()), ...splitText(text.slice(best + 1).trim())];
+  return [
+    ...splitText(text.slice(0, best).trim(), maxChars),
+    ...splitText(text.slice(best + 1).trim(), maxChars),
+  ];
 };
 
 type Piece = { from: number; to: number; text: string };
@@ -46,11 +49,14 @@ const buildPieces = (): Piece[] => {
 // 숫자와 단위(30%, 519만 원, 1355번 …)를 노란색으로 강조
 const NUMBER_RE = /(\d[\d,.~]*\s?(?:%|만\s?원|만\s?명|억\s?원|세|번)?)/g;
 
-const Highlighted: React.FC<{ text: string }> = ({ text }) => (
+export const Highlighted: React.FC<{ text: string; color?: string }> = ({
+  text,
+  color = COLORS.subtitleHighlight,
+}) => (
   <>
     {text.split(NUMBER_RE).map((part, i) =>
       i % 2 === 1 ? (
-        <span key={i} style={{ color: COLORS.subtitleHighlight }}>
+        <span key={i} style={{ color }}>
           {part}
         </span>
       ) : (

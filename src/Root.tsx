@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { Ep01, EP01_DURATION } from "./ep01/Ep01";
 import { HelloWorld } from "./HelloWorld";
+import { Shorts01, SHORTS01_DURATION } from "./shorts01/Shorts01";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -17,6 +18,15 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      {/* EP01 쇼츠: 본편 내레이션 중 '국민연금 받는 시기' 부분 (세로 9:16) */}
+      <Composition
+        id="EP01-Shorts"
+        component={Shorts01}
+        durationInFrames={SHORTS01_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
       />
       <Folder name="Elements">
         <Composition
