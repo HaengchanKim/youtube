@@ -2,9 +2,12 @@ import { Composition, Folder, Still } from "remotion";
 import { Ep01, EP01_DURATION } from "./ep01/Ep01";
 import { Ep02, EP02_DURATION } from "./ep02/Ep02";
 import { Ep02Thumbnail } from "./ep02/Thumbnail";
+import { Ep03Thumbnail } from "./ep03/Thumbnail";
+import { Ep03, EP03_DURATION } from "./ep03/Ep03";
 import { HelloWorld } from "./HelloWorld";
 import { Shorts01, SHORTS01_DURATION } from "./shorts01/Shorts01";
 import { Shorts02, SHORTS02_DURATION } from "./shorts02/Shorts02";
+import { Shorts03, SHORTS03_DURATION } from "./shorts03/Shorts03";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -56,6 +59,31 @@ export const RemotionRoot: React.FC = () => {
         <Still id="EP02-Thumb-A" component={Ep02Thumbnail} width={1280} height={720} defaultProps={{ variant: "A" as const }} />
         <Still id="EP02-Thumb-B" component={Ep02Thumbnail} width={1280} height={720} defaultProps={{ variant: "B" as const }} />
         <Still id="EP02-Thumb-C" component={Ep02Thumbnail} width={1280} height={720} defaultProps={{ variant: "C" as const }} />
+      </Folder>
+      {/* EP03. 은퇴 후 건강보험료 줄이는 법 (음성: Vrew, 자막 타이밍: public/ep03/narration.srt) */}
+      <Composition
+        id="EP03-HealthInsurance"
+        component={Ep03}
+        durationInFrames={EP03_DURATION}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      {/* EP03 쇼츠: 본편 내레이션 중 '연금 때문에 피부양자 탈락' 부분 (세로 9:16) */}
+      <Composition
+        id="EP03-Shorts"
+        component={Shorts03}
+        durationInFrames={SHORTS03_DURATION}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ subtitles: true }}
+      />
+      {/* EP03 썸네일 후보 3개 (1280×720): npx remotion still EP03-Thumb-A out/ep03-thumb-A.png */}
+      <Folder name="EP03-Thumbnails">
+        <Still id="EP03-Thumb-A" component={Ep03Thumbnail} width={1280} height={720} defaultProps={{ variant: "A" as const }} />
+        <Still id="EP03-Thumb-B" component={Ep03Thumbnail} width={1280} height={720} defaultProps={{ variant: "B" as const }} />
+        <Still id="EP03-Thumb-C" component={Ep03Thumbnail} width={1280} height={720} defaultProps={{ variant: "C" as const }} />
       </Folder>
       <Folder name="Elements">
         <Composition

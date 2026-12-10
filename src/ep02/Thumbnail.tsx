@@ -23,9 +23,10 @@ const C = {
 };
 
 type Seg = { t: string; o?: boolean };
-type Copy = { lines: Seg[][]; sub: string; tags: [string, string] };
+// 4줄 제목(1·2줄 노랑, 3·4줄 흰색, o: true는 주황 강조) + 부제 + 오른쪽 위 태그 2개
+export type ThumbCopy = { lines: Seg[][]; sub: string; tags: [string, string] };
 
-export const THUMB_COPY: Record<"A" | "B" | "C", Copy> = {
+export const THUMB_COPY: Record<"A" | "B" | "C", ThumbCopy> = {
   // A (추천): 걱정 + 내 몫 확인
   A: {
     lines: [[{ t: "내년 기초연금" }], [{ t: "나도 오를까?" }], [{ t: "3구간 중" }], [{ t: "내 몫", o: true }, { t: " 확인법" }]],
@@ -73,8 +74,12 @@ const Tag: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> 
   </div>
 );
 
-export const Ep02Thumbnail: React.FC<{ variant: "A" | "B" | "C" }> = ({ variant }) => {
-  const copy = THUMB_COPY[variant];
+export const Ep02Thumbnail: React.FC<{ variant: "A" | "B" | "C" }> = ({ variant }) => (
+  <ThumbnailFrame copy={THUMB_COPY[variant]} />
+);
+
+// 에피소드 공통 썸네일 틀: 글자만 바꿔 씁니다.
+export const ThumbnailFrame: React.FC<{ copy: ThumbCopy }> = ({ copy }) => {
   return (
     <AbsoluteFill style={{ fontFamily: FONT_FAMILY, background: C.panelBottom }}>
       <Img src={staticFile("thumbs/couple-livingroom.jpg")} style={{ width: 1280, height: 720 }} />

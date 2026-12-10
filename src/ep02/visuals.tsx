@@ -42,14 +42,14 @@ export const SECTIONS = [
 const ORDINALS = ["첫 번째", "두 번째", "세 번째", "네 번째"];
 
 /** 작은 사람 아이콘 (머리 + 몸) */
-const Person: React.FC<{ size?: number; color: string }> = ({ size = 100, color }) => (
+export const Person: React.FC<{ size?: number; color: string }> = ({ size = 100, color }) => (
   <svg width={size} height={size * 1.3} viewBox="0 0 20 26">
     <circle cx="10" cy="6" r="5" fill={color} />
     <rect x="1.5" y="12.5" width="17" height="13.5" rx="7" fill={color} />
   </svg>
 );
 
-const XMark: React.FC<{ size?: number; color?: string }> = ({ size = 72, color = COLORS.red }) => (
+export const XMark: React.FC<{ size?: number; color?: string }> = ({ size = 72, color = COLORS.red }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
     <circle cx="12" cy="12" r="12" fill={color} />
     <path d="M7.5 7.5l9 9M16.5 7.5l-9 9" stroke="white" strokeWidth="2.6" strokeLinecap="round" />
@@ -164,9 +164,12 @@ export const Greeting: React.FC<Beats> = ({ b }) => (
 
 // ───────────── 구간 제목 카드 (공통) ─────────────
 
-export const SectionTitle: React.FC<{ n: number }> = ({ n }) => {
+export type SectionInfo = { n: number; title: string; sub: string };
+
+/** sections를 주지 않으면 EP02 구간 목록을 씁니다. */
+export const SectionTitle: React.FC<{ n: number; sections?: SectionInfo[] }> = ({ n, sections = SECTIONS }) => {
   const p = useAppear(0, 24);
-  const s = SECTIONS[n - 1];
+  const s = sections[n - 1];
   return (
     <Stage style={{ flexDirection: "row", gap: 80 }}>
       <div
@@ -1287,7 +1290,11 @@ export const ClosingMessage: React.FC<Beats> = ({ b }) => (
   </Stage>
 );
 
-export const Outro: React.FC<Beats> = ({ b }) => (
+const OUTRO_NOTE =
+  "이 영상은 일반적인 정보 제공을 위한 것으로, 개인 상황과 국회 심의 결과에 따라 달라질 수 있습니다. (2026년 12월 기준)";
+
+/** note를 주지 않으면 EP02 안내 문구를 씁니다. */
+export const Outro: React.FC<Beats & { note?: string }> = ({ b, note = OUTRO_NOTE }) => (
   <Stage style={{ gap: 50 }}>
     <Appear at={b[0]} pop>
       <div style={{ display: "flex", gap: 40 }}>
@@ -1320,7 +1327,7 @@ export const Outro: React.FC<Beats> = ({ b }) => (
         color: COLORS.gray,
       }}
     >
-      이 영상은 일반적인 정보 제공을 위한 것으로, 개인 상황과 국회 심의 결과에 따라 달라질 수 있습니다. (2026년 12월 기준)
+      {note}
     </div>
   </Stage>
 );
